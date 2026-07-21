@@ -14,6 +14,7 @@ namespace DiceRoller;
 
 public class Die
 {
+    private static readonly Random rand = new ();
     /// <summary>
     /// Initializes a new instance of the <see cref="Die"/> class 
     /// with the specified number of sides.
@@ -52,7 +53,7 @@ public class Die
 
     public byte  Roll()
     {
-        Random rand = new();
+        
         FaceUpValue = Convert.ToByte( rand.Next(1, NumberOfSides + 1));
         return FaceUpValue;
     }
