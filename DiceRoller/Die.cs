@@ -20,6 +20,9 @@ public class Die
     /// </summary>
     /// <param name="numSides"></param>
     /// The number of sides for the die. Must be greater than zero.
+    /// </param>
+    /// <exception cref ="ArgumentOutOfRangeException"> Thrown when invalid number of sides is provided </exception>
+    /// </exception>
     public Die(byte numSides) 
     { 
         if(numSides == 0 || numSides > 20)
