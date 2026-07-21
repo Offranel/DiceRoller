@@ -21,7 +21,7 @@ public class Die
     /// with the specified number of sides.
     /// </summary>
     /// <param name="numSides"></param>
-    /// The number of sides for the die. Must be greater than zero.
+    /// The number of sides for the die. Must be greater than zero and up to <see cref="MAX_SIDES"/>
     /// </param>
     /// <exception cref ="ArgumentOutOfRangeException"> Thrown when invalid number of sides is provided </exception>
     /// </exception>
@@ -40,7 +40,8 @@ public class Die
     /// <summary>
     /// Gets the number of sides of the die.
     /// </summary>
-    public byte NumberOfSides { get; init; } 
+    public byte NumberOfSides { get; init; }
+    //https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/init
 
     /// <summary>
     /// The current face up value for the die.
@@ -56,6 +57,7 @@ public class Die
     /// <returns>A byte representing the face up value of the die after roll. The value will be between 1 and the number of sides of the die.</returns>
 
     public byte  Roll()
+
     {
         
         FaceUpValue = Convert.ToByte( rand.Next(1, NumberOfSides + 1));
