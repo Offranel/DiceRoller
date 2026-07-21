@@ -14,6 +14,7 @@ namespace DiceRoller;
 
 public class Die
 {
+    private const byte MAX_SIDES = 20;
     private static readonly Random rand = new ();
     /// <summary>
     /// Initializes a new instance of the <see cref="Die"/> class 
@@ -26,10 +27,10 @@ public class Die
     /// </exception>
     public Die(byte numSides) 
     { 
-        if(numSides == 0 || numSides > 20)
+        if(numSides == 0 || numSides > MAX_SIDES)
         {
             throw new ArgumentOutOfRangeException(nameof(numSides)
-                , $"{nameof(numSides)} must be greater than 0 and less than or equal to 21");
+                , $"{nameof(numSides)} must be greater than 0 and less than or equal to {MAX_SIDES + 1}");
         }
         NumberOfSides = numSides;
 
